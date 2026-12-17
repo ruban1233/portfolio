@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Check, Play, X } from "lucide-react";
 import {
   portfolioConfig,
@@ -18,7 +19,6 @@ interface MobileExperienceProps {
   onWatchIntro: () => void;
   onSelectProject: (project: ProjectConfig) => void;
   onOpenContact: () => void;
-  onScrollToSection: (sectionId: string) => void;
   attachIds?: boolean;
 }
 
@@ -26,7 +26,6 @@ export function MobileExperience({
   onWatchIntro,
   onSelectProject,
   onOpenContact,
-  onScrollToSection,
   attachIds = true,
 }: MobileExperienceProps) {
   const [selectedSkill, setSelectedSkill] = useState<SkillModuleConfig | null>(
@@ -59,25 +58,25 @@ export function MobileExperience({
           <h1 className="mt-0.5 text-[42px] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#F5F7FA] sm:text-[52px]">
             {portfolioConfig.hero.name}
           </h1>
+          <p className="mt-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#39D8FF] sm:text-[13px]">
+            {portfolioConfig.hero.credential}
+          </p>
           <p className="mt-1.5 text-[22px] font-bold text-[#FF3045] sm:text-[26px]">
             {portfolioConfig.hero.role}
           </p>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#B9C7D3] sm:text-[17px]">
+          <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[#B9C7D3] sm:text-[17px]">
             {portfolioConfig.hero.tagline}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playPulse(540);
-                onScrollToSection("skills");
-              }}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/about"
+              onClick={() => audioEngine.playPulse(540)}
               className="inline-flex items-center gap-2 rounded-md bg-[#FF172C] px-5 py-2.5 text-sm font-semibold text-[#F5F7FA] shadow-[0_0_20px_rgba(255,23,44,0.45)] transition-colors hover:bg-[#FF3045]"
             >
               <span>{portfolioConfig.hero.primaryCta}</span>
               <ArrowUpRight className="h-4 w-4" />
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -263,14 +262,14 @@ export function MobileExperience({
             ))}
           </ul>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => {
                 audioEngine.playPulse(600);
                 onOpenContact();
               }}
-              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-[#FF172C] px-4 text-[14px] font-semibold text-[#F5F7FA] shadow-[0_0_20px_rgba(255,23,44,0.48)] transition-colors hover:bg-[#FF3045] min-[390px]:px-5 sm:h-12 sm:text-[15px]"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#FF172C] px-3.5 text-[13px] font-semibold text-[#F5F7FA] shadow-[0_0_20px_rgba(255,23,44,0.48)] transition-colors hover:bg-[#FF3045] min-[400px]:h-11 min-[400px]:px-4 min-[400px]:text-[14px] sm:h-12 sm:px-5 sm:text-[15px]"
             >
               <span>{portfolioConfig.contact.primaryCta}</span>
               <ArrowUpRight className="h-4 w-4" />

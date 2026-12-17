@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Play } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
 import { audioEngine } from "@/lib/audioEngine";
@@ -9,14 +10,14 @@ interface HeroSceneProps {
   opacity: number;
   /** Horizontal slide during scroll transition out */
   offsetX: number;
-  onExplore: () => void;
+  onScrollNext: () => void;
   onWatchIntro: () => void;
 }
 
 export function HeroScene({
   opacity,
   offsetX,
-  onExplore,
+  onScrollNext,
   onWatchIntro,
 }: HeroSceneProps) {
   const isInteractive = opacity > 0.25;
@@ -50,34 +51,38 @@ export function HeroScene({
           </h1>
 
           <p
-            className="animate-hero-enter mt-2.5 text-[24px] font-bold leading-tight tracking-[-0.02em] text-[#FF3045] drop-shadow-[0_0_16px_rgba(255,23,44,0.35)] lg:text-[28px] 2xl:text-[32px] min-[2400px]:text-[46px]"
-            style={{ animationDelay: "130ms" }}
+            className="animate-hero-enter mt-2 font-mono text-[12px] font-medium tracking-[0.04em] text-[#39D8FF] lg:text-[13px] xl:text-[14px] 2xl:text-[16px] min-[2400px]:text-[24px]"
+            style={{ animationDelay: "105ms" }}
+          >
+            {portfolioConfig.hero.credential}
+          </p>
+
+          <p
+            className="animate-hero-enter mt-2 text-[24px] font-bold leading-tight tracking-[-0.02em] text-[#FF3045] drop-shadow-[0_0_16px_rgba(255,23,44,0.35)] lg:text-[28px] 2xl:text-[32px] min-[2400px]:text-[46px]"
+            style={{ animationDelay: "145ms" }}
           >
             {portfolioConfig.hero.role}
           </p>
 
           <p
-            className="animate-hero-enter mt-4 max-w-[360px] text-[16px] leading-relaxed text-[#B9C7D3] lg:text-[18px] 2xl:text-[20px] min-[2400px]:max-w-[620px] min-[2400px]:text-[28px]"
-            style={{ animationDelay: "190ms" }}
+            className="animate-hero-enter mt-3.5 max-w-[360px] text-[16px] leading-relaxed text-[#B9C7D3] lg:text-[18px] 2xl:text-[20px] min-[2400px]:max-w-[620px] min-[2400px]:text-[28px]"
+            style={{ animationDelay: "195ms" }}
           >
             {portfolioConfig.hero.tagline}
           </p>
 
           <div
-            className="animate-hero-enter mt-7 flex flex-wrap items-center gap-3.5"
-            style={{ animationDelay: "250ms" }}
+            className="animate-hero-enter mt-6 flex flex-wrap items-center gap-3.5"
+            style={{ animationDelay: "245ms" }}
           >
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playPulse(540);
-                onExplore();
-              }}
+            <Link
+              href="/about"
+              onClick={() => audioEngine.playPulse(540)}
               className="group inline-flex items-center gap-2 rounded-md bg-[#FF172C] px-5 py-3 text-[15px] font-semibold text-[#F5F7FA] shadow-[0_0_24px_rgba(255,23,44,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF3045] hover:shadow-[0_0_32px_rgba(255,48,69,0.65)]"
             >
               <span>{portfolioConfig.hero.primaryCta}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -94,7 +99,7 @@ export function HeroScene({
       {/* Right-edge vertical scroll indicator */}
       <button
         type="button"
-        onClick={onExplore}
+        onClick={onScrollNext}
         aria-label="Scroll down to next scene"
         className={`absolute bottom-10 right-6 flex flex-col items-center gap-2 text-[#B9C7D3] transition-opacity duration-300 hover:text-[#F5F7FA] lg:right-10 ${
           isInteractive ? "pointer-events-auto" : "pointer-events-none"

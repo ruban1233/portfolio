@@ -165,15 +165,6 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   <span>{s.displayValue}</span>
                 </a>
               ))}
-            <a
-              href={portfolioConfig.contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#76222D]/70 bg-[#030609]/80 px-3 py-1.5 font-mono text-xs text-[#B9C7D3] transition-colors hover:border-[#FF3045] hover:text-[#F5F7FA]"
-            >
-              <span className="text-[#FF3045]">IG</span>
-              <span>{portfolioConfig.contact.instagramHandle}</span>
-            </a>
           </div>
         </div>
 

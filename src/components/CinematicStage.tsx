@@ -454,7 +454,7 @@ export function CinematicStage() {
             <HeroScene
               opacity={heroOpacity}
               offsetX={heroOffsetX}
-              onExplore={() => jumpToDesktopProgress(0.47)}
+              onScrollNext={() => jumpToDesktopProgress(0.47)}
               onWatchIntro={handleWatchIntro}
             />
 
@@ -494,7 +494,7 @@ export function CinematicStage() {
             <HeroScene
               opacity={1}
               offsetX={0}
-              onExplore={() =>
+              onScrollNext={() =>
                 document
                   .getElementById("skills")
                   ?.scrollIntoView({ behavior: "auto" })
@@ -550,11 +550,6 @@ export function CinematicStage() {
           onWatchIntro={handleWatchIntro}
           onSelectProject={setSelectedProject}
           onOpenContact={() => setContactOpen(true)}
-          onScrollToSection={(sectionId) =>
-            document
-              .getElementById(sectionId)
-              ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" })
-          }
         />
       )}
       </main>

@@ -32,6 +32,7 @@ import {
   type MagicBoxMeta,
   type SkillTechId,
 } from "@/data/resume";
+import { SocialIcon } from "@/components/SocialIcon";
 
 interface MagicBoxPanelProps {
   box: MagicBoxMeta | null;
@@ -146,7 +147,9 @@ export function MagicBoxPanel({
   onReturnFocus,
 }: MagicBoxPanelProps) {
   const [closing, setClosing] = useState(false);
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [copiedField, setCopiedField] = useState<
+    "email" | "phone" | "instagram" | null
+  >(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -192,7 +195,10 @@ export function MagicBoxPanel({
 
   const isRed = box.theme === "red";
 
-  const copyValue = async (field: "email" | "phone", val: string) => {
+  const copyValue = async (
+    field: "email" | "phone" | "instagram",
+    val: string
+  ) => {
     try {
       await navigator.clipboard.writeText(val);
       setCopiedField(field);
@@ -658,6 +664,53 @@ export function MagicBoxPanel({
                       </span>
                     </button>
                   </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#FF1744]/35 bg-[#05080D]/85 p-4 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#FF1744]/45 bg-[#FF1744]/12 text-[#FF1744]">
+                    <SocialIcon id="instagram" className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8]">
+                      Instagram
+                    </span>
+                    <p className="mt-0.5 text-sm font-semibold text-[#F8FAFC]">
+                      @{resumeData.contact.instagramHandle}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={resumeData.contact.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF1744] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#ff2b54] sm:flex-initial"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Open Instagram</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void copyValue(
+                        "instagram",
+                        resumeData.contact.instagramHref
+                      )
+                    }
+                    aria-label="Copy Instagram Link"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#FF1744]/45 bg-[#101820] px-3 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#FF1744]"
+                  >
+                    {copiedField === "instagram" ? (
+                      <Check className="h-3.5 w-3.5 text-[#00D9FF]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5 text-[#FF1744]" />
+                    )}
+                    <span>
+                      {copiedField === "instagram" ? "Copied" : "Copy Link"}
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>

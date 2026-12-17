@@ -277,5 +277,7 @@ export const resumeData = {
     emailHref: "mailto:rubansanthas@gmail.com",
     phone: "+91 6379275416",
     phoneHref: "tel:+916379275416",
+    instagramHandle: "_.santhas_",
+    instagramHref: "https://www.instagram.com/_.santhas_?avpt=M2MwcjloaWRxNGZ1",
   },
 } as const;

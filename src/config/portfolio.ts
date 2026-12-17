@@ -33,7 +33,7 @@ export interface ProjectConfig {
 }
 
 export interface SocialLinkConfig {
-  id: "github" | "linkedin" | "email";
+  id: "github" | "linkedin" | "instagram" | "email";
   label: string;
   /** Set a real profile URL or mailto address when configuring the site */
   href: string | null;
@@ -49,6 +49,7 @@ export interface PortfolioConfig {
   hero: {
     greeting: string;
     name: string;
+    credential: string;
     role: string;
     tagline: string;
     primaryCta: string;
@@ -121,6 +122,7 @@ export const portfolioConfig: PortfolioConfig = {
   hero: {
     greeting: "Hi, I’m",
     name: "Santhas",
+    credential: "AI Engineer · B.E. CSE Student (2026)",
     role: "Developer 2.0",
     tagline: "Building intelligent, real-world solutions with code.",
     primaryCta: "Explore",
@@ -290,8 +292,8 @@ export const portfolioConfig: PortfolioConfig = {
     emailAddress: "rubansanthas@gmail.com",
     phoneDisplay: "+91 6379275416",
     phoneHref: "tel:+916379275416",
-    instagramHandle: "._santhas_",
-    instagramUrl: "https://www.instagram.com/._santhas_/",
+    instagramHandle: "_.santhas_",
+    instagramUrl: "https://www.instagram.com/_.santhas_?avpt=M2MwcjloaWRxNGZ1",
     socialLinks: [
       {
         id: "github",
@@ -304,6 +306,12 @@ export const portfolioConfig: PortfolioConfig = {
         label: "LinkedIn profile — santhasruban",
         href: "https://www.linkedin.com/in/santhasruban/",
         displayValue: "linkedin.com/in/santhasruban",
+      },
+      {
+        id: "instagram",
+        label: "Instagram profile — _.santhas_",
+        href: "https://www.instagram.com/_.santhas_?avpt=M2MwcjloaWRxNGZ1",
+        displayValue: "@_.santhas_",
       },
       {
         id: "email",
