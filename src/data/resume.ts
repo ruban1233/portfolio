@@ -72,9 +72,8 @@ export const resumeData = {
   identity: {
     name: "SHANTHASHRUBAN T",
     profileLabel: "DEVELOPER PROFILE",
-    designation: "Computer Science & Engineering | AI & Data Enthusiast",
-    aboutDesignation:
-      "Computer Science & Engineering | Developer | AI & Data Enthusiast",
+    designation: "Computer Science & Engineering",
+    aboutDesignation: "Computer Science & Engineering | Developer",
     instruction: "Explore my professional journey. Select a module to reveal.",
     portraitSrc: "/images/about-profile.webp?v=3",
     portraitAlt:

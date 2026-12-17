@@ -7,7 +7,7 @@ import { resumeData } from "@/data/resume";
 export const metadata: Metadata = {
   title: "About SHANTHASHRUBAN T — Developer Profile | Santhas",
   description:
-    "Interactive AI-powered Developer Profile of SHANTHASHRUBAN T — B.E. Computer Science & Engineering, AI & Data Enthusiast, Technical Skills, Projects, Experience, Education, and NCC Air Wing Achievements.",
+    "Interactive AI-powered Developer Profile of SHANTHASHRUBAN T — B.E. Computer Science & Engineering, Technical Skills, Projects, Experience, Education, and NCC Air Wing Achievements.",
 };
 
 export default function AboutPage() {
