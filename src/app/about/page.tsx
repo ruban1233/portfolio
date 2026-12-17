@@ -52,15 +52,21 @@ export default function AboutPage() {
         </ul>
 
         <h3>Experience</h3>
-        <p>
-          {resumeData.experience.position} at {resumeData.experience.company},{" "}
-          {resumeData.experience.location}
-        </p>
-        <ul>
-          {resumeData.experience.responsibilities.map((resp) => (
-            <li key={resp}>{resp}</li>
-          ))}
-        </ul>
+        {resumeData.experiences.map((exp) => (
+          <article key={exp.id}>
+            <h4>
+              {exp.position} at {exp.company} ({exp.employmentType},{" "}
+              {exp.duration}) — {exp.location}
+            </h4>
+            {exp.responsibilities && exp.responsibilities.length > 0 && (
+              <ul>
+                {exp.responsibilities.map((resp) => (
+                  <li key={resp}>{resp}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
 
         <h3>Projects</h3>
         {resumeData.projects.map((proj) => (

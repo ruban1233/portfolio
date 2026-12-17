@@ -387,52 +387,100 @@ export function MagicBoxPanel({
           )}
 
           {box.id === "experience" && (
-            <div className="relative overflow-hidden rounded-xl border border-[#FF1744]/35 bg-[#05080D]/85 p-5">
-              {/* Subtle industrial schematic silhouette background */}
-              <svg
-                viewBox="0 0 180 120"
-                className="pointer-events-none absolute -bottom-2 -right-2 h-32 w-44 text-[#FF1744] opacity-[0.07]"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect x="20" y="34" width="60" height="72" rx="8" stroke="currentColor" strokeWidth="2.5" />
-                <circle cx="50" cy="60" r="14" stroke="currentColor" strokeWidth="2" />
-                <path d="M80 70h42v36H80z" stroke="currentColor" strokeWidth="2" />
-                <path d="M122 50h36v56h-36z" stroke="currentColor" strokeWidth="2" />
-                <circle cx="140" cy="30" r="10" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
-              </svg>
+            <div className="space-y-4">
+              {resumeData.experiences.map((exp, idx) => (
+                <article
+                  key={exp.id}
+                  style={{ animationDelay: `${idx * 45}ms` }}
+                  className={`animate-skill-card relative overflow-hidden rounded-xl border bg-[#05080D]/85 p-4 sm:p-5 ${
+                    exp.isCurrent
+                      ? "border-[#FF1744]/55 shadow-[0_0_24px_rgba(255,23,68,0.12)]"
+                      : "border-[#FF1744]/30"
+                  }`}
+                >
+                  {idx === 0 && (
+                    <svg
+                      viewBox="0 0 180 120"
+                      className="pointer-events-none absolute -bottom-2 -right-2 h-28 w-40 text-[#FF1744] opacity-[0.06]"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect x="20" y="34" width="60" height="72" rx="8" stroke="currentColor" strokeWidth="2.5" />
+                      <circle cx="50" cy="60" r="14" stroke="currentColor" strokeWidth="2" />
+                      <path d="M80 70h42v36H80z" stroke="currentColor" strokeWidth="2" />
+                      <path d="M122 50h36v56h-36z" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+                  )}
 
-              <div className="relative z-10 flex items-start gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FF1744]/50 bg-[#FF1744]/15 text-[#FF1744]">
-                  <Briefcase className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
-                    {resumeData.experience.position}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-medium text-[#FF1744]">
-                    {resumeData.experience.company}
-                  </p>
-                  <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8]">
-                    <MapPin className="h-3.5 w-3.5 text-[#94A3B8]" />
-                    <span>{resumeData.experience.location}</span>
-                  </p>
-                </div>
-              </div>
+                  <div className="relative z-10 flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                          exp.isCurrent
+                            ? "border-[#00D9FF]/50 bg-[#00D9FF]/12 text-[#00D9FF]"
+                            : "border-[#FF1744]/45 bg-[#FF1744]/12 text-[#FF1744]"
+                        }`}
+                      >
+                        <Briefcase className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-base font-bold text-[#F8FAFC] sm:text-lg">
+                          {exp.position}
+                        </h3>
+                        <p className="mt-0.5 text-sm font-medium text-[#FF1744]">
+                          {exp.company} ·{" "}
+                          <span className="text-[#F8FAFC]/80">
+                            {exp.employmentType}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
 
-              <div className="relative z-10 mt-4 border-t border-[#94A3B8]/15 pt-4">
-                <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
-                  Responsibilities
-                </p>
-                <ul className="space-y-2 text-sm text-[#F8FAFC]/90">
-                  {resumeData.experience.responsibilities.map((resp) => (
-                    <li key={resp} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF1744]" />
-                      <span>{resp}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                    {exp.isCurrent && (
+                      <span className="shrink-0 rounded-full border border-[#00D9FF]/55 bg-[#00D9FF]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#00D9FF]">
+                        Present
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="relative z-10 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#94A3B8]">
+                    <span>{exp.duration}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
+                      <span>{exp.location}</span>
+                    </span>
+                  </div>
+
+                  {exp.responsibilities && exp.responsibilities.length > 0 && (
+                    <div className="relative z-10 mt-3.5 border-t border-[#94A3B8]/15 pt-3">
+                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                        Responsibilities
+                      </p>
+                      <ul className="space-y-1.5 text-xs leading-relaxed text-[#F8FAFC]/90 sm:text-sm">
+                        {exp.responsibilities.map((resp) => (
+                          <li key={resp} className="flex items-start gap-2.5">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF1744]" />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {exp.skills.length > 0 && (
+                    <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5">
+                      {exp.skills.map((skillLabel) => (
+                        <span
+                          key={skillLabel}
+                          className="rounded-md border border-[#FF1744]/25 bg-[#101820] px-2.5 py-1 font-mono text-[11px] text-[#F8FAFC]/90"
+                        >
+                          {skillLabel}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           )}
 

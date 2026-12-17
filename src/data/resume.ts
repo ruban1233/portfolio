@@ -53,6 +53,18 @@ export interface ResumeEducationItem {
   highlightMetric?: boolean;
 }
 
+export interface ResumeExperienceItem {
+  id: string;
+  position: string;
+  company: string;
+  employmentType: string;
+  duration: string;
+  location: string;
+  isCurrent?: boolean;
+  skills: string[];
+  responsibilities?: string[];
+}
+
 export interface ResumeProjectItem {
   code: string;
   title: string;
@@ -108,7 +120,7 @@ export const resumeData = {
     {
       id: "experience",
       title: "Experience",
-      shortSubtitle: "Techgen Engineering",
+      shortSubtitle: "CHIND.AI & Internships",
       theme: "red",
       side: "left",
     },
@@ -212,16 +224,41 @@ export const resumeData = {
       metricValue: "62%",
     },
   ] satisfies ResumeEducationItem[],
-  experience: {
-    position: "Post-Production Trainee",
-    company: "Techgen Technical Engineering Company",
-    location: "Namakkal, Tamil Nadu",
-    responsibilities: [
-      "Preparation of quotations for machinery materials.",
-      "Preparation of tax invoices.",
-      "Documentation of machinery materials used for milk storage tanks.",
-    ],
-  },
+  experiences: [
+    {
+      id: "chind-ai",
+      position: "Artificial Intelligence Engineer",
+      company: "CHIND.AI",
+      employmentType: "Full-time",
+      duration: "Oct 2026 – Present",
+      location: "Hosur, Tamil Nadu, India · On-site",
+      isCurrent: true,
+      skills: ["Python (Programming Language)", "JavaScript"],
+    },
+    {
+      id: "vaagai-tech",
+      position: "PHP Backend Developer",
+      company: "Vaagai Technologies Private Limited",
+      employmentType: "Internship",
+      duration: "Jun 2026 – Sep 2026 · 4 mos",
+      location: "Namakkal, Tamil Nadu, India · On-site",
+      skills: ["PHP", "MySQL"],
+    },
+    {
+      id: "techgen",
+      position: "Data Entry Specialist",
+      company: "Techgen Technical Engineering",
+      employmentType: "Internship",
+      duration: "Sep 2024 – Apr 2025 · 8 mos",
+      location: "India · Hybrid",
+      skills: ["Microsoft Office", "Billing Systems"],
+      responsibilities: [
+        "Preparation of quotations for machinery materials.",
+        "Preparation of tax invoices.",
+        "Documentation of machinery materials used for milk storage tanks.",
+      ],
+    },
+  ] satisfies ResumeExperienceItem[],
   projects: [
     {
       code: "Project 01",
