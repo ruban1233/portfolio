@@ -73,7 +73,7 @@ export const resumeData = {
     aboutDesignation:
       "Computer Science & Engineering | Developer | AI & Data Enthusiast",
     instruction: "Explore my professional journey. Select a module to reveal.",
-    portraitSrc: "/images/about-profile.webp",
+    portraitSrc: "/images/about-profile.webp?v=3",
     portraitAlt:
       "SHANTHASHRUBAN T wearing a white shirt, black trousers and silver wristwatch inside a red and cyan holographic AI environment",
   },
