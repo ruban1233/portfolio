@@ -217,10 +217,10 @@ export function MagicBoxPanel({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[88svh] w-full overflow-y-auto border bg-[#101820]/96 text-[#F8FAFC] shadow-[0_28px_90px_rgba(0,0,0,0.88)] transition-all duration-300 md:max-h-[88vh] md:max-w-2xl md:rounded-2xl ${
+        className={`relative max-h-[90svh] w-full overflow-y-auto border bg-[#101820]/96 text-[#F8FAFC] shadow-[0_28px_90px_rgba(0,0,0,0.88)] transition-all duration-300 md:max-h-[90vh] md:max-w-[740px] md:rounded-2xl ${
           closing
             ? "translate-y-6 scale-95 opacity-0"
-            : "animate-magic-sheet md:animate-magic-panel rounded-t-2xl"
+            : "animate-magic-adaptive rounded-t-2xl"
         } ${
           isRed
             ? "border-[#FF1744]/60 shadow-[0_0_48px_rgba(255,23,68,0.22)]"
@@ -308,25 +308,25 @@ export function MagicBoxPanel({
           )}
 
           {box.id === "skills" && (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {resumeData.skills.map((group, groupIdx) => (
-                <div key={group.category} className="space-y-2.5">
+                <div key={group.category} className="space-y-2">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
                     {group.category}
                   </h3>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
                     {group.items.map((item, itemIdx) => {
-                      const delayMs = (groupIdx * 4 + itemIdx) * 45;
+                      const delayMs = (groupIdx * 3 + itemIdx) * 24;
                       return (
                         <div
                           key={item.name}
                           style={{ animationDelay: `${delayMs}ms` }}
-                          className="animate-hero-enter flex items-center gap-2.5 rounded-lg border border-[#FF1744]/30 bg-[#05080D]/85 px-3 py-2.5 transition-colors hover:border-[#FF1744]/80"
+                          className="animate-skill-card flex items-center gap-2.5 rounded-lg border border-[#FF1744]/30 bg-[#05080D]/85 px-3 py-2.5 transition-colors hover:border-[#FF1744]/80"
                         >
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#101820]">
                             <TechSkillIcon techId={item.techId} />
                           </span>
-                          <span className="truncate text-sm font-medium text-[#F8FAFC]">
+                          <span className="text-[13px] font-medium leading-tight text-[#F8FAFC]">
                             {item.name}
                           </span>
                         </div>
