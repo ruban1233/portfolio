@@ -7,8 +7,10 @@ import {
   BarChart3,
   Bot,
   Briefcase,
+  CandlestickChart,
   Check,
   Code2,
+  Coins,
   Copy,
   ExternalLink,
   GitBranch,
@@ -18,6 +20,7 @@ import {
   MapPin,
   Phone,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
   User,
@@ -113,6 +116,12 @@ function TechSkillIcon({ techId }: { techId: SkillTechId }) {
     case "dsa":
     case "algorithms":
       return <Layers className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />;
+    case "options":
+      return <CandlestickChart className="h-4 w-4 text-[#00D9FF]" aria-hidden="true" />;
+    case "crypto":
+      return <Coins className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />;
+    case "risk":
+      return <ShieldCheck className="h-4 w-4 text-[#FF1744]" aria-hidden="true" />;
   }
 }
 

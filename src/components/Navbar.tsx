@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { Home, Menu, User } from "lucide-react";
 import { portfolioConfig, type NavItemConfig, type NavSectionId } from "@/config/portfolio";
 import { useAudio } from "@/context/AudioContext";
 import { AudioToggle } from "./AudioToggle";
@@ -128,8 +128,52 @@ export function Navbar({
             </ul>
           </nav>
 
-          {/* Right controls: Audio waveform + mobile menu button */}
-          <div className="flex items-center gap-2.5">
+          {/* Right controls: Mobile Home & About quick icons + Audio waveform + mobile menu button */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            {/* Direct Mobile Home Icon */}
+            {isHomeRoute ? (
+              <button
+                type="button"
+                onClick={() => onNavigate?.(items[0])}
+                aria-label="Home"
+                aria-current={activeSection === "home" ? "page" : undefined}
+                title="Home"
+                className={`flex h-9 w-9 items-center justify-center rounded-md border transition-colors md:hidden ${
+                  activeSection === "home"
+                    ? "border-[#FF172C]/80 bg-[#FF172C]/15 text-[#FF3045] shadow-[0_0_12px_rgba(255,23,44,0.28)]"
+                    : "border-[#164659]/60 bg-[#080E15]/80 text-[#B9C7D3] hover:border-[#39D8FF] hover:text-[#F5F7FA]"
+                }`}
+              >
+                <Home className="h-4 w-4" />
+              </button>
+            ) : (
+              <Link
+                href="/"
+                onClick={() => markHomepageIntroHandled()}
+                aria-label="Home"
+                title="Home"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#164659]/60 bg-[#080E15]/80 text-[#B9C7D3] transition-colors hover:border-[#39D8FF] hover:text-[#F5F7FA] md:hidden"
+              >
+                <Home className="h-4 w-4" />
+              </Link>
+            )}
+
+            {/* Direct Mobile About Icon */}
+            <Link
+              href="/about"
+              onClick={() => markHomepageIntroHandled()}
+              aria-label="About"
+              aria-current={activeSection === "about" ? "page" : undefined}
+              title="About"
+              className={`flex h-9 w-9 items-center justify-center rounded-md border transition-colors md:hidden ${
+                activeSection === "about"
+                  ? "border-[#FF172C]/80 bg-[#FF172C]/15 text-[#FF3045] shadow-[0_0_12px_rgba(255,23,44,0.28)]"
+                  : "border-[#164659]/60 bg-[#080E15]/80 text-[#B9C7D3] hover:border-[#39D8FF] hover:text-[#F5F7FA]"
+              }`}
+            >
+              <User className="h-4 w-4" />
+            </Link>
+
             <AudioToggle />
             <button
               type="button"

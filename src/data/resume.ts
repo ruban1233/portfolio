@@ -30,7 +30,10 @@ export type SkillTechId =
   | "algorithms"
   | "powerbi"
   | "git"
-  | "github";
+  | "github"
+  | "options"
+  | "crypto"
+  | "risk";
 
 export interface ResumeSkillGroup {
   category: string;
@@ -174,6 +177,14 @@ export const resumeData = {
         { name: "Power BI", techId: "powerbi" },
         { name: "Git", techId: "git" },
         { name: "GitHub", techId: "github" },
+      ],
+    },
+    {
+      category: "Trading and Financial Risk Management",
+      items: [
+        { name: "Option Trading (Indian)", techId: "options" },
+        { name: "Cryptocurrency", techId: "crypto" },
+        { name: "Financial Risk Management", techId: "risk" },
       ],
     },
   ] satisfies ResumeSkillGroup[],

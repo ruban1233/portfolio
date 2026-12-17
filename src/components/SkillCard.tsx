@@ -1,6 +1,6 @@
 "use client";
 
-import { Cloud, Code2, Cpu, Database } from "lucide-react";
+import { Code2, Cpu, Database, TrendingUp } from "lucide-react";
 import type { SkillIconKey, SkillModuleConfig } from "@/config/portfolio";
 
 interface SkillCardProps {
@@ -14,7 +14,7 @@ const ICONS: Record<SkillIconKey, typeof Code2> = {
   code: Code2,
   cpu: Cpu,
   database: Database,
-  cloud: Cloud,
+  trending: TrendingUp,
 };
 
 export function SkillCard({

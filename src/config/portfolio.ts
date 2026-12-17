@@ -7,7 +7,7 @@ export interface NavItemConfig {
   desktopProgress: number;
 }
 
-export type SkillIconKey = "code" | "cpu" | "database" | "cloud";
+export type SkillIconKey = "code" | "cpu" | "database" | "trending";
 
 export interface SkillModuleConfig {
   id: string;
@@ -194,18 +194,24 @@ export const portfolioConfig: PortfolioConfig = {
       stack: ["PostgreSQL", "Redis", "SQL", "Prisma", "Vector Indexes"],
     },
     {
-      id: "cloud-devops",
-      title: "Cloud / DevOps",
-      icon: "cloud",
-      subtitle: "Deployment & Operational Readiness",
+      id: "trading-risk",
+      title: "Trading & Risk",
+      icon: "trending",
+      subtitle: "Indian Options, Crypto & Financial Risk Management",
       summary:
-        "Automating builds, container environments, and edge delivery pipelines for dependable releases.",
+        "Applying quantitative analysis and structured loss-reduction strategies across Indian option trading, cryptocurrency markets, and financial risk management.",
       capabilities: [
-        "Containerized builds and CI/CD release workflows",
-        "Edge caching headers and asset optimization",
-        "Structured logging, health checks, and telemetry",
+        "Indian option trading workflows and position planning",
+        "Cryptocurrency market analysis and trend monitoring",
+        "Financial risk management, volatility assessment, and capital protection",
       ],
-      stack: ["Docker", "CI/CD", "Edge CDN", "Linux", "Observability"],
+      stack: [
+        "Option Trading (Indian)",
+        "Cryptocurrency",
+        "Financial Risk Management",
+        "Volatility Analysis",
+        "Python Data Models",
+      ],
     },
   ],
   projectsHeading: "Projects",

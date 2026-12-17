@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { X } from "lucide-react";
+import { Code2, Home, Layers, Mail, User, X } from "lucide-react";
 import { portfolioConfig, type NavItemConfig, type NavSectionId } from "@/config/portfolio";
 import { useAudio } from "@/context/AudioContext";
+
+const NAV_ICONS: Record<NavSectionId, typeof Home> = {
+  home: Home,
+  about: User,
+  skills: Code2,
+  projects: Layers,
+  contact: Mail,
+};
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -64,11 +72,18 @@ export function MobileNavigation({
         <ul className="flex flex-col gap-1">
           {items.map((item) => {
             const isActive = item.id === activeSection;
+            const ItemIcon = NAV_ICONS[item.id];
             const itemClass = `flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[15px] font-medium transition-colors ${
               isActive
                 ? "border border-[#76222D] bg-[#FF172C]/10 text-[#FF3045]"
                 : "text-[#B9C7D3] hover:bg-[#071B29] hover:text-[#F5F7FA]"
             }`;
+            const labelWithIcon = (
+              <span className="flex items-center gap-2.5">
+                <ItemIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </span>
+            );
             const dot = isActive && (
               <span
                 className="h-1.5 w-1.5 rounded-full bg-[#FF172C] shadow-[0_0_8px_#FF172C]"
@@ -87,7 +102,7 @@ export function MobileNavigation({
                     }}
                     className={itemClass}
                   >
-                    <span>{item.label}</span>
+                    {labelWithIcon}
                     {dot}
                   </Link>
                 </li>
@@ -105,7 +120,7 @@ export function MobileNavigation({
                     }}
                     className={itemClass}
                   >
-                    <span>{item.label}</span>
+                    {labelWithIcon}
                     {dot}
                   </Link>
                 </li>
@@ -122,7 +137,7 @@ export function MobileNavigation({
                   }}
                   className={itemClass}
                 >
-                  <span>{item.label}</span>
+                  {labelWithIcon}
                   {dot}
                 </button>
               </li>
