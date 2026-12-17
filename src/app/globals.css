@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #030609;
+  --bg-secondary: #080E15;
+  --bg-lab-blue: #071B29;
+  --red-primary: #FF172C;
+  --red-neon: #FF3045;
+  --hologram-highlight: #FF6975;
+  --hologram-shadow: #790610;
+  --cyan-primary: #00B9ED;
+  --cyan-electric: #39D8FF;
+  --text-primary: #F5F7FA;
+  --text-secondary: #B9C7D3;
+  --text-muted: #8293A1;
+  --card-bg: #091C29;
+  --border-red: #76222D;
+  --border-cyan: #164659;
+}
+
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: #030609;
+  color: #F5F7FA;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #030609;
+  color: #F5F7FA;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030609;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #164659;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF172C;
+}
+
+/* Holographic vertical scanline drift */
+@keyframes scanline-drift {
+  0% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(10%);
+  }
+}
+
+@keyframes hologram-ring-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes scroll-wheel-bob {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes hero-enter-up {
+  from {
+    opacity: 0.75;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-scanlines {
+  animation: scanline-drift 6s linear infinite alternate;
+  will-change: transform;
+}
+
+.animate-ring-pulse {
+  animation: hologram-ring-pulse 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scroll-bob {
+  animation: scroll-wheel-bob 2s ease-in-out infinite;
+}
+
+.animate-hero-enter {
+  animation: hero-enter-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-wave-bar {
+  animation: wave-bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Safe area padding utility */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Focus outline */
+:focus-visible {
+  outline: 2px solid #39D8FF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scanlines,
+  .animate-ring-pulse,
+  .animate-scroll-bob,
+  .animate-hero-enter,
+  .animate-wave-bar {
+    animation: none !important;
+  }
+}
+
+/* About page holographic Magic Box & panel transitions */
+@keyframes about-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes about-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes about-scan-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes magic-panel-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) scale(0.92) translateY(18px) rotateX(6deg);
+    clip-path: inset(10% 8% 10% 8% round 16px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) scale(1) translateY(0) rotateX(0deg);
+    clip-path: inset(0% 0% 0% 0% round 16px);
+  }
+}
+
+@keyframes magic-sheet-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes energy-spark {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--spark-x, 18px), var(--spark-y, -22px)) scale(0.2);
+  }
+}
+
+@keyframes chart-bar-rise {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-about-float {
+  animation: about-float 5.2s ease-in-out infinite;
+}
+
+.animate-about-ring-slow {
+  animation: about-ring-rotate 34s linear infinite;
+}
+
+.animate-about-ring-reverse {
+  animation: about-ring-rotate 46s linear infinite reverse;
+}
+
+.animate-magic-panel {
+  animation: magic-panel-unfold 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-magic-sheet {
+  animation: magic-sheet-unfold 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scan-sweep {
+  animation: about-scan-sweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-energy-spark {
+  animation: energy-spark 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-chart-rise {
+  animation: chart-bar-rise 1.4s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-about-float,
+  .animate-about-ring-slow,
+  .animate-about-ring-reverse,
+  .animate-magic-panel,
+  .animate-magic-sheet,
+  .animate-scan-sweep,
+  .animate-energy-spark,
+  .animate-chart-rise {
+    animation: none !important;
+  }
+}
