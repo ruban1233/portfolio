@@ -7,8 +7,8 @@ export function HolographicRing() {
       aria-hidden="true"
     >
       {/* Dual-hemisphere ambient glow centered behind shoulders/chest */}
-      <div className="absolute inset-x-0 top-[39%] flex -translate-y-1/2 items-center justify-center">
-        <div className="relative flex aspect-square w-[86%] max-w-[430px] items-center justify-center">
+      <div className="absolute inset-x-0 top-[33%] flex -translate-y-1/2 items-center justify-center">
+        <div className="relative flex aspect-square w-[114%] max-w-[420px] items-center justify-center">
           {/* Deep red & electric cyan studio halo */}
           <div className="absolute inset-2 -translate-x-8 rounded-full bg-[#FF1744]/26 blur-[58px]" />
           <div className="absolute inset-2 translate-x-8 rounded-full bg-[#00D9FF]/26 blur-[58px]" />
